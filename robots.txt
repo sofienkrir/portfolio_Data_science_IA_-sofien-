@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-data-science-ia-sof.vercel.app/sitemap.xml
