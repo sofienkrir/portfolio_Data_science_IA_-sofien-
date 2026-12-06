@@ -232,7 +232,9 @@ ul, ol { list-style: none; }
   transition: color .2s, background .2s;
 }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.nav-links a { position: relative; }
 .nav-links a[aria-current="true"] { color: var(--text); }
+.nav-links a[aria-current="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px; background: var(--accent); }
 .nav-actions { display: flex; align-items: center; gap: 8px; }
 .lang-switch { display: inline-flex; border: 1px solid var(--line-2); border-radius: 9px; padding: 2px; }
 .lang-switch button {
@@ -287,31 +289,27 @@ ul, ol { list-style: none; }
 }
 .proof-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .proof-title { font-family: var(--f-display); font-weight: 600; font-size: 1.12rem; letter-spacing: -.01em; margin-top: 18px; line-height: 1.35; }
-.proof-q { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; font-size: .86rem; color: var(--text-3); }
-.proof-q code { font-family: var(--f-mono); font-size: .86rem; color: var(--warn); background: rgba(242,196,109,.08); padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(242,196,109,.18); }
-.bars { margin-top: 18px; display: grid; gap: 10px; }
+.proof-lede { margin-top: 8px; font-size: .9rem; color: var(--text-2); line-height: 1.55; }
+.proof code { font-family: var(--f-mono); font-size: .8rem; color: var(--warn); background: rgba(242,196,109,.08); padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(242,196,109,.18); }
+.bars { margin-top: 22px; display: grid; gap: 14px; }
 .bars-label { font-family: var(--f-mono); font-size: .68rem; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; }
 .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: .84rem; color: var(--text-2); }
 .bar-track { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 99px; background: var(--text-3); width: var(--w); transform-origin: left; }
-.bar.wrong .bar-fill { background: #e88a8a; }
-.bar.right .bar-fill { background: var(--text-3); }
-.bar b { font-family: var(--f-mono); font-weight: 500; font-size: .82rem; color: var(--text); }
+.bar.before .bar-fill { background: #5b616c; }
+.bar.after-ft .bar-fill { background: linear-gradient(90deg, #4fbf86, var(--ok)); }
+.bar b { font-family: var(--f-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -.02em; color: var(--text-2); }
+.bar.after-ft b { color: var(--ok); }
+.bar-track { height: 8px !important; }
 .js .proof.in .bar-fill { animation: grow 1.1s var(--ease) both .25s; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.after {
-  margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--ok-soft); border: 1px solid rgba(114,227,166,.2);
-  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-}
-.after p { font-size: .84rem; color: var(--text-2); }
-.after strong { font-family: var(--f-mono); font-weight: 500; color: var(--ok); font-size: 1.05rem; white-space: nowrap; }
-.after s { color: var(--text-3); text-decoration-thickness: 1px; margin-right: 8px; font-size: .88rem; }
-.proof-stats { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
-.proof-stats div { padding: 12px; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
-.proof-stats dt { font-size: .7rem; color: var(--text-3); line-height: 1.35; min-height: 2.7em; }
-.proof-stats dd { font-family: var(--f-mono); font-size: .74rem; color: var(--text-3); margin-top: 6px; white-space: nowrap; }
+.proof-stats { margin-top: 20px; display: grid; border-top: 1px solid var(--line); }
+.proof-stats div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.proof-stats dt { font-size: .84rem; color: var(--text-2); }
+.proof-stats dd { font-family: var(--f-mono); font-size: .78rem; color: var(--text-3); white-space: nowrap; }
 .proof-stats dd b { color: var(--text); font-weight: 500; font-size: .9rem; }
 .proof-foot { margin-top: 16px; font-size: .76rem; color: var(--text-3); line-height: 1.5; }
+.proof-foot a { color: var(--text-2); text-underline-offset: 3px; }
 .proof-foot button { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-size: inherit; }
 
 /* =========================================================
@@ -320,7 +318,7 @@ ul, ol { list-style: none; }
 .section { position: relative; padding: clamp(64px, 8.5vw, 104px) 0; }
 .section + .section { border-top: 1px solid var(--line); }
 .s-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: end; margin-bottom: clamp(36px, 5vw, 56px); }
-.s-kicker { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.s-kicker { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .s-kicker::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .6; }
 .s-title { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -.03em; line-height: 1.08; }
 .s-title .serif { color: var(--text-2); }
@@ -334,7 +332,7 @@ ul, ol { list-style: none; }
 .hl-num { font-family: var(--f-display); font-weight: 600; font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -.04em; line-height: 1; }
 .hl-num small { font-size: .5em; color: var(--text-3); letter-spacing: -.01em; margin-left: 2px; }
 .hl p { font-size: .9rem; color: var(--text-2); line-height: 1.5; }
-.hl-src { margin-top: auto; padding-top: 10px; font-family: var(--f-mono); font-size: .7rem; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+.hl-src { margin-top: auto; padding-top: 10px; font-family: var(--f-mono); font-size: .72rem; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
 .hl-src button, .hl-src a { color: var(--accent-2); text-decoration: none; font-family: inherit; font-size: inherit; }
 .hl-src button:hover, .hl-src a:hover { text-decoration: underline; }
 .hl-note { margin-top: 14px; font-size: .8rem; color: var(--text-3); display: flex; align-items: center; gap: 8px; }
@@ -345,10 +343,16 @@ ul, ol { list-style: none; }
 .feature {
   position: relative; border-radius: var(--r-lg); border: 1px solid var(--line-2);
   background: linear-gradient(180deg, var(--bg-1), var(--bg));
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "body media" "foot foot"; overflow: hidden;
+  transition: border-color .3s var(--ease);
 }
-.feature.flip .f-body { order: 2; }
-.f-body { padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; }
+.feature:hover { border-color: rgba(255,255,255,.2); }
+.feature.flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "media body" "foot foot"; }
+.f-body { grid-area: body; padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; }
+.f-foot { grid-area: foot; border-top: 1px solid var(--line); background: rgba(255,255,255,.015); padding: clamp(20px, 2.6vw, 30px) clamp(24px, 3.4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 40px; align-items: end; }
+.f-foot .f-metrics { grid-column: 1 / -1; margin-top: 0; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.f-foot .f-scope { margin-top: 0; max-width: 62ch; line-height: 1.55; }
+.f-foot .f-actions { margin-top: 0; justify-content: flex-end; }
 .f-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .f-title { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2.05rem); letter-spacing: -.03em; line-height: 1.12; margin-top: 20px; }
 .f-org { font-size: .9rem; color: var(--text-3); margin-top: 8px; }
@@ -361,19 +365,20 @@ ul, ol { list-style: none; }
 .f-role strong { color: var(--text); font-weight: 500; }
 .f-metrics { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 .f-metric { padding: 12px 12px 10px; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
-.f-metric b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.32rem; letter-spacing: -.03em; color: var(--text); }
+.f-metric b { display: block; font-family: var(--f-display); font-weight: 600; font-size: clamp(1.35rem, 2vw, 1.6rem); letter-spacing: -.03em; color: var(--text); }
 .f-metric span { display: block; font-size: .72rem; color: var(--text-3); line-height: 1.35; margin-top: 4px; }
 .f-scope { margin-top: 10px; font-size: .76rem; color: var(--text-3); }
 .f-actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-.f-media { position: relative; background: #07080a; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(24px, 3.4vw, 44px); gap: 14px; }
+.f-media { grid-area: media; position: relative; background: #07080a; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.4vw, 44px); gap: 14px; }
 .feature.flip .f-media { border-left: 0; border-right: 1px solid var(--line); }
 .frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: #000; box-shadow: 0 24px 60px -24px rgba(0,0,0,.8); }
+.frame img, .frame-sub img { transition: transform .6s var(--ease); }
+.feature:hover .frame img { transform: scale(1.012); }
 .frame-bar { height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #15171c; border-bottom: 1px solid var(--line); }
 .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2c3039; }
 .frame-bar span { margin-left: 8px; font-family: var(--f-mono); font-size: .66rem; color: var(--text-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .frame img { width: 100%; }
 .f-media figcaption { font-size: .78rem; color: var(--text-3); line-height: 1.5; }
-.f-sticky { position: sticky; top: calc(var(--nav-h) + 24px); display: flex; flex-direction: column; gap: 14px; }
 .frame-sub { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
 
 /* Other projects */
@@ -394,8 +399,14 @@ ul, ol { list-style: none; }
 .card:hover { border-color: var(--line-2); background: var(--bg-2); transform: translateY(-2px); }
 .card:focus-within { border-color: rgba(169,156,255,.45); }
 .card[hidden] { display: none; }
-.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.card-cat { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card-top .tag { white-space: normal; }
+.card-cat { white-space: nowrap; }
+.card-cat { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); display: inline-flex; align-items: center; gap: 8px; }
+.card-cat::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--text-3); flex: none; }
+.card[data-cat="ml"] .card-cat::before { background: var(--accent); }
+.card[data-cat="bi"] .card-cat::before { background: var(--warn); }
+.card[data-cat="dev"] .card-cat::before { background: var(--info); }
 .card h3 { margin-top: 16px; font-family: var(--f-display); font-size: 1.18rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
 .card-open { text-align: left; font: inherit; letter-spacing: inherit; }
 .card-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -539,6 +550,7 @@ footer a:hover { color: var(--text); }
   border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--bg-1); color: var(--text);
   padding: 0; overflow: hidden; box-shadow: 0 40px 120px -20px rgba(0,0,0,.8);
 }
+.case:focus, .case:focus-visible { outline: none; }
 .case[open] { display: flex; flex-direction: column; animation: dlg-in .28s var(--ease); }
 .case::backdrop { background: rgba(5,6,8,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade .25s ease; }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
@@ -590,6 +602,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 .flow li.gate::before { content: "◆"; color: var(--warn); border-color: rgba(242,196,109,.4); background: rgba(242,196,109,.08); }
 .flow li.out::before { color: var(--ok); border-color: rgba(114,227,166,.35); background: rgba(114,227,166,.08); }
 .flow b { display: block; font-weight: 500; color: var(--text); font-size: .95rem; line-height: 1.4; padding-top: 6px; }
+.own { display: inline-block; font-style: normal; font-family: var(--f-mono); font-size: .66rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.own.me { color: var(--accent-2); background: var(--accent-soft); border: 1px solid rgba(169,156,255,.3); }
+.own.tm { color: var(--text-3); border: 1px solid var(--line-2); }
+.flow-legend { font-size: .84rem; color: var(--text-3); margin-bottom: 18px; line-height: 1.9; }
+.flow-legend .own { margin-left: 0; margin-right: 4px; }
 .flow span { display: block; font-size: .86rem; color: var(--text-3); line-height: 1.55; margin-top: 2px; }
 .flow span code { font-size: .8em; }
 .flow .loop { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-family: var(--f-mono); font-size: .72rem; color: var(--warn); }
@@ -619,11 +636,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 /* =========================================================
    Responsive
    ========================================================= */
-@media (max-width: 1080px) and (min-width: 721px) { .f-metrics { grid-template-columns: repeat(4, minmax(0,1fr)); } }
 @media (max-width: 1080px) {
-  .f-sticky { position: static; }
-  .feature, .feature.flip { grid-template-columns: minmax(0,1fr); }
-  .feature.flip .f-body { order: 0; }
+  .feature, .feature.flip { grid-template-columns: minmax(0,1fr); grid-template-areas: "body" "media" "foot"; }
   .f-media, .feature.flip .f-media { border-left: 0; border-right: 0; border-top: 1px solid var(--line); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card.span-t { grid-column: 1 / -1; }
@@ -654,7 +668,12 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   .edu, .facts { grid-template-columns: minmax(0,1fr); }
   .sk, .sk.primary { grid-column: span 12; }
   .sk-rows { grid-template-columns: minmax(0,1fr); }
-  .f-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .f-foot { grid-template-columns: minmax(0,1fr); }
+  .f-foot .f-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .f-foot .f-actions { justify-content: flex-start; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter) 6px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter { flex: none; }
   .gallery-2 { grid-template-columns: minmax(0,1fr); }
   .acc > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .acc > summary .tag { display: none; }
@@ -664,10 +683,6 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   .hl-grid { grid-template-columns: minmax(0,1fr); }
   .hl + .hl { border-left: 0; border-top: 1px solid var(--line); }
   .proof { padding: 18px; }
-  .proof-stats { grid-template-columns: minmax(0,1fr); }
-  .proof-stats dt { min-height: 0; }
-  .proof-stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .proof-stats dd { margin-top: 0; white-space: nowrap; }
   .hero-ctas .btn:not(.btn-icon) { flex: 1 1 auto; }
   .case { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; border: 0; }
   .case-head { padding-left: 20px; }
@@ -775,49 +790,41 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       </div>
     </div>
 
-    <!-- Evidence card: a real, measured result from the PFE -->
+    <!-- Evidence card: a measured result from the PFE, verifiable in the public repo -->
     <aside class="proof rv" aria-labelledby="proof-title">
       <div class="proof-top">
         <span class="tag tag-ok"><svg class="i"><use href="#i-check"/></svg> <span data-l="fr">Résultat mesuré</span><span data-l="en">Measured result</span></span>
-        <span class="mono muted">PFE · Attijari Bank · 2026</span>
+        <span class="mono muted">PFE · Attijari Bank</span>
       </div>
       <p class="proof-title" id="proof-title">
         <span data-l="fr">Apprendre le derja à un modèle d'embedding</span>
         <span data-l="en">Teaching an embedding model Tunisian Derja</span>
       </p>
-      <p class="proof-q">
-        <code lang="aeb-Latn">n7eb nebnii dar</code>
-        <span data-l="fr">« je veux construire une maison »</span>
-        <span data-l="en">“I want to build a house”</span>
-      </p>
+      <p class="proof-lede" data-l="fr">Un modèle multilingue standard rapprochait mal une question en derja de son équivalent français.</p>
+      <p class="proof-lede" data-l="en">An off-the-shelf multilingual model barely matched a Derja question with its French equivalent.</p>
 
       <div class="bars" role="group" aria-labelledby="bars-lbl">
-        <div class="bars-label" id="bars-lbl"><span data-l="fr">Avant fine-tuning · similarité cosinus</span><span data-l="en">Before fine-tuning · cosine similarity</span></div>
-        <div class="bar wrong">
-          <span data-l="fr">Assurance — mauvaise catégorie</span><span data-l="en">Insurance — wrong category</span>
-          <b>0,38</b>
-          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--w:95%"></div></div>
+        <div class="bars-label" id="bars-lbl"><span data-l="fr">Similarité cosinus derja ↔ français</span><span data-l="en">Derja ↔ French cosine similarity</span></div>
+        <div class="bar before">
+          <span data-l="fr">Avant · MiniLM-L12-v2 multilingue</span><span data-l="en">Before · multilingual MiniLM-L12-v2</span>
+          <b>0,32</b>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--w:32%"></div></div>
         </div>
-        <div class="bar right">
-          <span data-l="fr">Crédit immobilier — bonne catégorie</span><span data-l="en">Home loan — correct category</span>
-          <b>0,13</b>
-          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--w:32.5%"></div></div>
+        <div class="bar after-ft">
+          <span data-l="fr">Après fine-tuning contrastif</span><span data-l="en">After contrastive fine-tuning</span>
+          <b>0,96</b>
+          <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="--w:96%"></div></div>
         </div>
-      </div>
-
-      <div class="after">
-        <p><span data-l="fr">Après fine-tuning · écart bonne − mauvaise catégorie</span><span data-l="en">After fine-tuning · correct − wrong category margin</span></p>
-        <strong><s>−0,25</s>+0,60</strong>
       </div>
 
       <dl class="proof-stats">
-        <div><dt><span data-l="fr">Précision k-NN</span><span data-l="en">k-NN accuracy</span></dt><dd>77,3 → <b>96,9 %</b></dd></div>
-        <div><dt><span data-l="fr">Similarité derja ↔ FR</span><span data-l="en">Derja ↔ French similarity</span></dt><dd>0,32 → <b>0,96</b></dd></div>
+        <div><dt><span data-l="fr">Précision k-NN</span><span data-l="en">k-NN accuracy</span></dt><dd>77,3 % → <b>96,9 %</b></dd></div>
         <div><dt><span data-l="fr">Score de silhouette</span><span data-l="en">Silhouette score</span></dt><dd>0,04 → <b>0,91</b></dd></div>
+        <div><dt><span data-l="fr">Exemple de requête</span><span data-l="en">Example query</span></dt><dd><code lang="aeb-Latn">n7eb nebnii dar</code></dd></div>
       </dl>
       <p class="proof-foot">
-        <span data-l="fr">Jeu de test jamais vu à l'entraînement · MiniLM-L12-v2 fine-tuné sur 847 requêtes annotées.</span>
-        <span data-l="en">Held-out test set · MiniLM-L12-v2 fine-tuned on 847 annotated queries.</span>
+        <span data-l="fr">Similarité&nbsp;: <a href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE/blob/main/RAPPORT_TECHNIQUE.md" target="_blank" rel="noopener">RAPPORT_TECHNIQUE.md</a> (dépôt public). Précision et silhouette&nbsp;: jeu de test du rapport de PFE.</span>
+        <span data-l="en">Similarity: <a href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE/blob/main/RAPPORT_TECHNIQUE.md" target="_blank" rel="noopener">RAPPORT_TECHNIQUE.md</a> (public repo). Accuracy and silhouette: test set from the final-year project report.</span>
         <button type="button" data-open="pfe"><span data-l="fr">Voir la méthode</span><span data-l="en">See the method</span></button>
       </p>
     </aside>
@@ -830,33 +837,33 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
     <h2 class="sr-only" id="hl-title"><span data-l="fr">Repères vérifiables</span><span data-l="en">Verifiable highlights</span></h2>
     <div class="hl-grid reveal">
       <div class="hl">
-        <div class="hl-num">96,9<small>%</small></div>
-        <p data-l="fr">précision k-NN de l'embedding fine-tuné pour le derja (77,3&nbsp;% avant)</p>
-        <p data-l="en">k-NN accuracy of the Derja fine-tuned embedding model (77.3% before)</p>
-        <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <button type="button" data-open="pfe">PFE →</button></div>
+        <div class="hl-num">0,96</div>
+        <p data-l="fr">similarité derja ↔ français après fine-tuning de l'embedding (0,32 avant)</p>
+        <p data-l="en">Derja ↔ French similarity after fine-tuning the embedding model (0.32 before)</p>
+        <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <a href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE/blob/main/RAPPORT_TECHNIQUE.md" target="_blank" rel="noopener">RAPPORT_TECHNIQUE ↗</a></div>
       </div>
       <div class="hl">
         <div class="hl-num">847</div>
-        <p data-l="fr">requêtes bancaires français&nbsp;/ derja annotées à la main, faute de jeu de données existant</p>
-        <p data-l="en">French / Derja banking queries hand-annotated, as no dataset existed for the dialect</p>
-        <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <button type="button" data-open="pfe">PFE →</button></div>
+        <p data-l="fr">requêtes bancaires français&nbsp;/ derja, corpus construit et annoté à la main faute de jeu de données existant</p>
+        <p data-l="en">French / Derja banking queries in a corpus built and annotated by hand, as no dataset existed</p>
+        <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <a href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE/blob/main/RAPPORT_TECHNIQUE.md" target="_blank" rel="noopener">RAPPORT_TECHNIQUE ↗</a></div>
       </div>
       <div class="hl">
         <div class="hl-num">61</div>
-        <p data-l="fr">tests unitaires et un harnais d'évaluation versionné pour l'agent LangGraph open source</p>
-        <p data-l="en">unit tests plus a versioned evaluation harness for the open-source LangGraph agent</p>
+        <p data-l="fr">tests unitaires au vert et un harnais d'évaluation versionné pour l'agent LangGraph open source</p>
+        <p data-l="en">passing unit tests and a versioned evaluation harness for the open-source LangGraph agent</p>
         <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <a href="https://github.com/sofienkrir/langgraph-ai-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
       <div class="hl">
         <div class="hl-num">1</div>
-        <p data-l="fr">application de gestion livrée à un client et utilisée en production (mission freelance)</p>
-        <p data-l="en">management application delivered to a client and in production use (freelance)</p>
+        <p data-l="fr">logiciel de gestion développé seul, livré à un client et en production chez lui (mission freelance)</p>
+        <p data-l="en">management application built solo, delivered to a client and in production there (freelance)</p>
         <div class="hl-src"><span data-l="fr">Source&nbsp;:</span><span data-l="en">Source:</span> <button type="button" data-open="vivance">Vivance Gestion →</button></div>
       </div>
     </div>
     <p class="hl-note reveal"><svg class="i"><use href="#i-check"/></svg>
-      <span data-l="fr">Chaque chiffre renvoie à sa source : rapport de PFE, dépôt public ou étude de cas.</span>
-      <span data-l="en">Every figure links to its source: final-year project report, public repository or case study.</span>
+      <span data-l="fr">Chaque chiffre renvoie à sa source&nbsp;: dépôt public ou étude de cas.</span>
+      <span data-l="en">Every figure links to its source: a public repository or a case study.</span>
     </p>
   </div>
 </section>
@@ -885,40 +892,27 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             <span class="tag tag-warn"><span data-l="fr">Prototype académique · non déployé</span><span data-l="en">Academic prototype · not deployed</span></span>
           </div>
           <h3 class="f-title" id="pfe-title">
-            <span data-l="fr">Conseiller bancaire augmenté par l'IA</span>
+            <span data-l="fr">Conseiller clientèle augmenté par l'IA</span>
             <span data-l="en">AI-Augmented Banking Customer Advisor</span>
           </h3>
-          <p class="f-org">Attijari Bank · Digital Center · <span data-l="fr">févr. – juin 2026</span><span data-l="en">Feb – Jun 2026</span></p>
-          <p class="f-desc" data-l="fr">Assistant RAG multi-sources pour la banque, qui comprend les questions en <strong>derja</strong> — dialecte tunisien peu doté, souvent mêlé au français — et répond en français à partir de la seule documentation produits.</p>
-          <p class="f-desc" data-l="en">A multi-source RAG assistant for retail banking that understands questions in <strong>Tunisian Derja</strong> — a low-resource dialect often mixed with French — and answers in French from the product documentation only.</p>
+          <p class="f-org">Attijari Bank · Digital Center · 2025 – 2026</p>
+          <p class="f-desc" data-l="fr">Assistant RAG multi-sources pour la banque, qui comprend les questions en <strong>derja</strong> — dialecte tunisien peu doté, souvent mêlé au français — et répond en français à partir de la documentation de la banque.</p>
+          <p class="f-desc" data-l="en">A multi-source RAG assistant for retail banking that understands questions in <strong>Tunisian Derja</strong> — a low-resource dialect often mixed with French — and answers in French from the bank's documentation.</p>
           <ul class="f-points">
-            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Fine-tuning contrastif</strong> de MiniLM-L12-v2 sur 847 requêtes FR / derja annotées à la main</span><span data-l="en"><strong>Contrastive fine-tuning</strong> of MiniLM-L12-v2 on 847 hand-annotated French / Derja queries</span></li>
-            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Détection du derja</strong> et réécriture de la requête en français avant la recherche</span><span data-l="en"><strong>Derja detection</strong> and query rewriting into French before retrieval</span></li>
-            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Recherche hybride</strong> dense + mots-clés sur ChromaDB, génération Llama 3.3 70B avec repli Gemini</span><span data-l="en"><strong>Hybrid retrieval</strong> (dense + keyword) on ChromaDB, Llama 3.3 70B generation with Gemini fallback</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Fine-tuning contrastif</strong> de MiniLM-L12-v2 sur un corpus de 847 requêtes FR / derja construit à la main</span><span data-l="en"><strong>Contrastive fine-tuning</strong> of MiniLM-L12-v2 on a hand-built corpus of 847 French / Derja queries</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Détection du derja</strong> par règles et réécriture de la requête en français par le LLM</span><span data-l="en"><strong>Rule-based Derja detection</strong> and LLM rewriting of the query into French</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Recherche hybride</strong> dense + mots-clés sur ChromaDB&nbsp;; génération Gemini Flash (français) ou Llama 3.3 70B via Groq (derja, repli)</span><span data-l="en"><strong>Hybrid retrieval</strong> (dense + keyword) on ChromaDB; generation with Gemini Flash (French) or Llama 3.3 70B via Groq (Derja, fallback)</span></li>
             <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Évaluation double</strong>&nbsp;: auto-score par réponse, LLM-as-judge, Recall@k et MRR</span><span data-l="en"><strong>Two-layer evaluation</strong>: per-answer auto-score, LLM-as-judge, Recall@k and MRR</span></li>
           </ul>
           <p class="f-role"><span data-l="fr"><strong>Mon rôle&nbsp;:</strong> volet Data Science &amp; IA d'un projet en binôme — mon collègue a pris en charge le développement applicatif et la sécurité.</span><span data-l="en"><strong>My role:</strong> the Data Science &amp; AI side of a two-person project — my teammate owned application development and security.</span></p>
-          <div class="f-metrics">
-            <div class="f-metric"><b>96,9 %</b><span data-l="fr">précision k-NN (77,3 % avant)</span><span data-l="en">k-NN accuracy (77.3% before)</span></div>
-            <div class="f-metric"><b>0,96</b><span data-l="fr">similarité derja ↔ FR (0,32 avant)</span><span data-l="en">Derja ↔ FR similarity (0.32 before)</span></div>
-            <div class="f-metric"><b>69,6 %</b><span>Recall@10</span></div>
-            <div class="f-metric"><b>0,449</b><span>MRR</span></div>
-          </div>
-          <p class="f-scope" data-l="fr">Recall@10 et MRR sur 46 questions d'un jeu de référence pré-annoté par LLM — indicatifs, voir les limites.</p>
-          <p class="f-scope" data-l="en">Recall@10 and MRR on 46 questions from an LLM-pre-annotated gold set — indicative, see limitations.</p>
-          <div class="f-actions">
-            <button class="btn btn-primary" type="button" data-open="pfe"><span data-l="fr">Lire l'étude de cas</span><span data-l="en">Read the case study</span> <svg class="i"><use href="#i-arrow"/></svg></button>
-            <a class="btn" href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
-          </div>
         </div>
         <figure class="f-media">
-          <div class="f-sticky">
             <div class="frame">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>conseiller-bancaire · chat</span></div>
               <img src="assets/projects/pfe-chat.webp" width="1400" height="645" loading="lazy" decoding="async"
-                   data-alt-fr="Interface client du chatbot : réponse sourcée à la question « Je veux construire une maison »"
-                   data-alt-en="Customer chat interface: a sourced answer to the question “I want to build a house”"
-                   alt="Interface client du chatbot : réponse sourcée à la question « Je veux construire une maison »">
+                   data-alt-fr="Interface client du chatbot : réponse à la question « Je veux construire une maison »"
+                   data-alt-en="Customer chat interface: the answer to the question “I want to build a house”"
+                   alt="Interface client du chatbot : réponse à la question « Je veux construire une maison »">
             </div>
             <div class="frame-sub">
               <img src="assets/projects/pfe-evaluations.webp" width="1400" height="801" loading="lazy" decoding="async"
@@ -926,10 +920,23 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
                    data-alt-en="AI evaluation dashboard: auto-score, LLM-as-judge and answers flagged for review"
                    alt="Tableau de bord de suivi des évaluations IA : auto-score, LLM-as-judge et réponses à réviser">
             </div>
-            <figcaption data-l="fr">Captures réelles du prototype, issues du dépôt public. Données clients synthétiques.</figcaption>
-            <figcaption data-l="en">Real screenshots of the prototype, from the public repository. Synthetic customer data.</figcaption>
-          </div>
+            <figcaption data-l="fr">Captures réelles de la plateforme réalisée en binôme, issues du dépôt public. Données clients synthétiques.</figcaption>
+            <figcaption data-l="en">Real screenshots of the platform built by the two-person team, from the public repository. Synthetic customer data.</figcaption>
         </figure>
+        <div class="f-foot">
+          <div class="f-metrics">
+            <div class="f-metric"><b>0,96</b><span data-l="fr">similarité derja ↔ FR (0,32 avant)</span><span data-l="en">Derja ↔ FR similarity (0.32 before)</span></div>
+            <div class="f-metric"><b>96,9 %</b><span data-l="fr">précision k-NN (77,3 % avant)</span><span data-l="en">k-NN accuracy (77.3% before)</span></div>
+            <div class="f-metric"><b>69,6 %</b><span>Recall@10</span></div>
+            <div class="f-metric"><b>0,449</b><span>MRR</span></div>
+          </div>
+          <p class="f-scope" data-l="fr">Similarité, Recall@10 et MRR&nbsp;: dépôt public — Recall@10 et MRR sur 46 questions d'un jeu de référence pré-annoté par LLM, donc indicatifs. Précision k-NN&nbsp;: rapport de PFE (notebook non publié).</p>
+          <p class="f-scope" data-l="en">Similarity, Recall@10 and MRR: public repo — Recall@10 and MRR on 46 questions from an LLM-pre-annotated gold set, so indicative. k-NN accuracy: final-year project report (notebook not published).</p>
+          <div class="f-actions">
+            <button class="btn btn-primary" type="button" data-open="pfe"><span data-l="fr">Lire l'étude de cas</span><span data-l="en">Read the case study</span> <svg class="i"><use href="#i-arrow"/></svg></button>
+            <a class="btn" href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
       </article>
 
       <!-- Flagship 2 — LangGraph agent -->
@@ -940,7 +947,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             <span class="tag">MIT</span>
           </div>
           <h3 class="f-title" id="agent-title">LangGraph AI Research Agent</h3>
-          <p class="f-org"><span data-l="fr">Projet personnel · 2026</span><span data-l="en">Personal project · 2026</span></p>
+          <p class="f-org"><span data-l="fr">Projet personnel open source · 2026</span><span data-l="en">Personal open-source project · 2026</span></p>
           <p class="f-desc" data-l="fr">Un agent qui décompose une question, cherche dans un corpus PDF local et sur le Web, puis rédige un rapport cité. Ce qu'il n'a pas trouvé est <strong>déclaré, jamais comblé</strong>.</p>
           <p class="f-desc" data-l="en">An agent that breaks a question down, searches a local PDF corpus and the web, then writes a cited report. Whatever it could not find is <strong>declared, never filled in</strong>.</p>
           <ul class="f-points">
@@ -949,27 +956,14 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Point de contrôle mesuré</strong>, en Python pur&nbsp;: aucun LLM ne note sa propre confiance</span><span data-l="en"><strong>Measured control point</strong> in plain Python: no LLM grades its own confidence</span></li>
             <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Validation des citations</strong> et section «&nbsp;Limites&nbsp;» construite en code</span><span data-l="en"><strong>Citation validation</strong> and a “Limitations” section assembled in code</span></li>
           </ul>
-          <div class="f-metrics">
-            <div class="f-metric"><b>1,00</b><span data-l="fr">validité des citations</span><span data-l="en">citation validity</span></div>
-            <div class="f-metric"><b>0,88</b><span data-l="fr">taux de couverture</span><span data-l="en">coverage rate</span></div>
-            <div class="f-metric"><b>0,69</b><span data-l="fr">Recall@4 · corpus local</span><span data-l="en">Recall@4 · local corpus</span></div>
-            <div class="f-metric"><b>61</b><span data-l="fr">tests unitaires</span><span data-l="en">unit tests</span></div>
-          </div>
-          <p class="f-scope" data-l="fr">Harnais versionné dans le dépôt&nbsp;: 4 questions de bout en bout, 8 cas de retrieval. La fidélité n'est pas mesurée.</p>
-          <p class="f-scope" data-l="en">Harness versioned in the repo: 4 end-to-end questions, 8 retrieval cases. Faithfulness is not measured.</p>
-          <div class="f-actions">
-            <button class="btn btn-primary" type="button" data-open="agent"><span data-l="fr">Lire l'étude de cas</span><span data-l="en">Read the case study</span> <svg class="i"><use href="#i-arrow"/></svg></button>
-            <a class="btn" href="https://github.com/sofienkrir/langgraph-ai-agent" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
-          </div>
         </div>
         <figure class="f-media">
-          <div class="f-sticky">
             <div class="frame">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>langgraph-research-agent · streamlit</span></div>
               <img src="assets/projects/agent-report.webp" width="1400" height="679" loading="lazy" decoding="async"
-                   data-alt-fr="Rapport de recherche généré par l'agent, chaque affirmation accompagnée de sa citation"
-                   data-alt-en="Research report generated by the agent, every claim followed by its citation"
-                   alt="Rapport de recherche généré par l'agent, chaque affirmation accompagnée de sa citation">
+                   data-alt-fr="Rapport de recherche cité, généré par l'agent"
+                   data-alt-en="Cited research report generated by the agent"
+                   alt="Rapport de recherche cité, généré par l'agent">
             </div>
             <div class="frame-sub">
               <img src="assets/projects/agent-limits.webp" width="1109" height="318" loading="lazy" decoding="async"
@@ -979,8 +973,21 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             </div>
             <figcaption data-l="fr">Captures réelles de l'application Streamlit, issues du dépôt public.</figcaption>
             <figcaption data-l="en">Real screenshots of the Streamlit app, from the public repository.</figcaption>
-          </div>
         </figure>
+        <div class="f-foot">
+          <div class="f-metrics">
+            <div class="f-metric"><b>1,00</b><span data-l="fr">validité des citations</span><span data-l="en">citation validity</span></div>
+            <div class="f-metric"><b>0,88</b><span data-l="fr">taux de couverture</span><span data-l="en">coverage rate</span></div>
+            <div class="f-metric"><b>0,69</b><span data-l="fr">Recall@4 · corpus local</span><span data-l="en">Recall@4 · local corpus</span></div>
+            <div class="f-metric"><b>61</b><span data-l="fr">tests unitaires</span><span data-l="en">unit tests</span></div>
+          </div>
+          <p class="f-scope" data-l="fr">Harnais versionné dans le dépôt (exécution du 14/10/2026)&nbsp;: 4 questions de bout en bout, 8 cas de retrieval. 61 tests exécutés au vert. La fidélité n'est pas mesurée.</p>
+          <p class="f-scope" data-l="en">Harness versioned in the repo (run of 2026-10-14): 4 end-to-end questions, 8 retrieval cases. All 61 tests pass. Faithfulness is not measured.</p>
+          <div class="f-actions">
+            <button class="btn btn-primary" type="button" data-open="agent"><span data-l="fr">Lire l'étude de cas</span><span data-l="en">Read the case study</span> <svg class="i"><use href="#i-arrow"/></svg></button>
+            <a class="btn" href="https://github.com/sofienkrir/langgraph-ai-agent" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
       </article>
     </div>
   </div>
@@ -1033,7 +1040,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         </div>
         <h3><button class="card-open" type="button" data-open="agences"><span data-l="fr">Pilotage du réseau d'agences</span><span data-l="en">Branch network analytics</span></button></h3>
         <p data-l="fr">Analyse de 170 agences d'Attijari Bank&nbsp;: ETP, segmentation, impact de la loi sur les chèques. Tableau de bord Power BI et recommandations présentés à la direction.</p>
-        <p data-l="en">Analysis of 170 Attijari Bank branches: FTEs, segmentation, impact of the new cheque law. Power BI dashboard and recommendations presented to management.</p>
+        <p data-l="en">Analysis of 170 Attijari Bank branches: FTEs, segmentation, impact of the cheque law. Power BI dashboard and recommendations presented to management.</p>
         <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Python</span><span class="chip">SQL</span></div>
         <div class="card-foot">
           <span class="card-more"><span data-l="fr">Détails</span><span data-l="en">Details</span> <svg class="i"><use href="#i-arrow"/></svg></span>
@@ -1063,11 +1070,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         <div class="card-inner">
           <div class="card-top">
             <span class="card-cat">ML · data platform</span>
-            <span class="tag tag-info"><span data-l="fr">En cours · étapes 1–2 / 8</span><span data-l="en">In progress · stages 1–2 / 8</span></span>
+            <span class="tag tag-info"><span data-l="fr">Projet en cours · 2 étapes sur 8</span><span data-l="en">Ongoing project · 2 of 8 stages</span></span>
           </div>
           <h3><button class="card-open" type="button" data-open="oracle">ORACLE AI</button></h3>
-          <p data-l="fr">Plateforme d'intelligence décisionnelle explicable. Livré&nbsp;: import CSV/XLSX sécurisé et profilage qualité. À venir&nbsp;: anomalies, prévision, scénarios.</p>
-          <p data-l="en">Explainable decision-intelligence platform. Shipped: secure CSV/XLSX import and data-quality profiling. Next: anomalies, forecasting, scenarios.</p>
+          <p data-l="fr">Plateforme d'intelligence décisionnelle explicable, en cours de développement. Livré&nbsp;: import CSV/XLSX sécurisé et profilage qualité. Pas encore implémenté&nbsp;: anomalies, prévision, scénarios.</p>
+          <p data-l="en">Explainable decision-intelligence platform, under active development. Shipped: secure CSV/XLSX import and data-quality profiling. Not implemented yet: anomalies, forecasting, scenarios.</p>
           <div class="chips"><span class="chip">FastAPI</span><span class="chip">React 19</span><span class="chip">pandas</span><span class="chip">pytest</span><span class="chip">CI</span></div>
           <div class="card-foot">
             <span class="card-more"><span data-l="fr">Détails</span><span data-l="en">Details</span> <svg class="i"><use href="#i-arrow"/></svg></span>
@@ -1119,8 +1126,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             <span class="plus" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span>
           </summary>
           <div class="acc-body">
-            <p data-l="fr">Mini-projet académique de séries temporelles sur le cours du Bitcoin&nbsp;: exploration (ACF/PACF, STL), modèles ARIMA avec évaluation walk-forward, volatilité GARCH et réseau LSTM, en Python et en R.</p>
-            <p data-l="en">Academic time-series mini-project on the Bitcoin price: exploration (ACF/PACF, STL), ARIMA with walk-forward evaluation, GARCH volatility and an LSTM network, in Python and R.</p>
+            <p data-l="fr">Mini-projet de séries temporelles sur le cours du Bitcoin&nbsp;: exploration (ACF/PACF, STL), modèles ARIMA avec évaluation walk-forward, volatilité GARCH et réseau LSTM, en Python et en R.</p>
+            <p data-l="en">Time-series mini-project on the Bitcoin price: exploration (ACF/PACF, STL), ARIMA with walk-forward evaluation, GARCH volatility and an LSTM network, in Python and R.</p>
             <p><a class="link-arrow" href="https://github.com/sofienkrir/bitcoin-price-analysis" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> bitcoin-price-analysis <svg class="i"><use href="#i-ext"/></svg></a></p>
           </div>
         </details>
@@ -1157,7 +1164,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 
     <ol class="tl">
       <li class="tl-item reveal">
-        <div class="tl-date"><span data-l="fr">Sept. – oct. 2026</span><span data-l="en">Sep – Oct 2026</span> <span class="tag"><span data-l="fr">Freelance</span><span data-l="en">Freelance</span></span></div>
+        <div class="tl-date">2026 <span class="tag">Freelance</span></div>
         <div>
           <h3 class="tl-role"><span data-l="fr">Développeur — mission freelance</span><span data-l="en">Developer — freelance project</span></h3>
           <p class="tl-org">Vivance Gestion</p>
@@ -1168,23 +1175,23 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
             <li data-l="en">Database design, migration and cleaning of existing data, KPI dashboard.</li>
           </ul>
           <div class="chips"><span class="chip">Electron.js</span><span class="chip">Node.js</span><span class="chip">SQLite</span><span class="chip">Google Drive API</span></div>
-          <p class="tl-extra" data-l="fr"><strong>Upwork&nbsp;:</strong> profil freelance actif, positionné sur les chatbots RAG multilingues et les agents IA.</p>
-          <p class="tl-extra" data-l="en"><strong>Upwork:</strong> active freelance profile focused on multilingual RAG chatbots and AI agents.</p>
+          <p class="tl-extra" data-l="fr"><strong>Profil Upwork&nbsp;:</strong> AI Engineer — chatbots RAG multilingues et agents IA.</p>
+          <p class="tl-extra" data-l="en"><strong>Upwork profile:</strong> AI Engineer — multilingual RAG chatbots and AI agents.</p>
         </div>
       </li>
 
       <li class="tl-item reveal">
-        <div class="tl-date"><span data-l="fr">Févr. – juin 2026</span><span data-l="en">Feb – Jun 2026</span> <span class="tag tag-accent"><span data-l="fr">Stage PFE</span><span data-l="en">Final-year internship</span></span></div>
+        <div class="tl-date">2025 – 2026 <span class="tag tag-accent"><span data-l="fr">Stage PFE</span><span data-l="en">Final-year internship</span></span></div>
         <div>
           <h3 class="tl-role">Data Scientist / ML Engineer</h3>
           <p class="tl-org">Attijari Bank · Digital Center, <span data-l="fr">siège, Tunis</span><span data-l="en">headquarters, Tunis</span></p>
           <p class="tl-subject" data-l="fr">« Conseiller clientèle augmenté par l'intelligence artificielle »</p>
           <p class="tl-subject" data-l="en">“AI-augmented customer advisor”</p>
           <ul class="tl-list">
-            <li data-l="fr"><strong>Fine-tuning d'embeddings</strong> pour le derja&nbsp;: corpus parallèle de 847 requêtes annotées, précision k-NN de 77,3&nbsp;% à 96,9&nbsp;% sur le jeu de test.</li>
-            <li data-l="en"><strong>Embedding fine-tuning</strong> for Tunisian Derja: parallel corpus of 847 annotated queries, k-NN accuracy from 77.3% to 96.9% on the held-out test set.</li>
-            <li data-l="fr"><strong>Pipeline RAG multi-sources</strong>&nbsp;: détection du derja, réécriture de requête, recherche hybride sur ChromaDB, Llama 3.3 70B (Groq) avec repli Gemini.</li>
-            <li data-l="en"><strong>Multi-source RAG pipeline</strong>: Derja detection, query rewriting, hybrid retrieval on ChromaDB, Llama 3.3 70B (Groq) with Gemini fallback.</li>
+            <li data-l="fr"><strong>Fine-tuning d'embeddings</strong> pour le derja&nbsp;: corpus de 847 requêtes construit et annoté à la main&nbsp;; similarité derja ↔ français de 0,32 à 0,96.</li>
+            <li data-l="en"><strong>Embedding fine-tuning</strong> for Tunisian Derja: hand-built, annotated corpus of 847 queries; Derja ↔ French similarity from 0.32 to 0.96.</li>
+            <li data-l="fr"><strong>Pipeline RAG multi-sources</strong>&nbsp;: détection du derja, réécriture de requête, recherche hybride sur ChromaDB, génération Gemini Flash ou Llama 3.3 70B (Groq).</li>
+            <li data-l="en"><strong>Multi-source RAG pipeline</strong>: Derja detection, query rewriting, hybrid retrieval on ChromaDB, generation with Gemini Flash or Llama 3.3 70B (Groq).</li>
             <li data-l="fr"><strong>Évaluation</strong>&nbsp;: auto-score synchrone, LLM-as-judge asynchrone, Recall@k et MRR sur un jeu de référence.</li>
             <li data-l="en"><strong>Evaluation</strong>: synchronous auto-score, asynchronous LLM-as-judge, Recall@k and MRR on a gold set.</li>
           </ul>
@@ -1194,17 +1201,19 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       </li>
 
       <li class="tl-item reveal">
-        <div class="tl-date"><span data-l="fr">Juil. – août 2025</span><span data-l="en">Jul – Aug 2025</span> <span class="tag"><span data-l="fr">Stage</span><span data-l="en">Internship</span></span></div>
+        <div class="tl-date"><span data-l="fr">Été 2025</span><span data-l="en">Summer 2025</span> <span class="tag"><span data-l="fr">Stage</span><span data-l="en">Internship</span></span></div>
         <div>
           <h3 class="tl-role">Data Analyst</h3>
           <p class="tl-org">Attijari Bank · <span data-l="fr">Département Finance, siège, Tunis</span><span data-l="en">Finance Department, headquarters, Tunis</span></p>
           <ul class="tl-list">
-            <li data-l="fr">Analyse de l'activité de <strong>170 agences</strong>&nbsp;: ETP, segmentation, impact de la loi sur les chèques.</li>
-            <li data-l="en">Analysis of <strong>170 branches</strong>: FTEs, segmentation, impact of the new cheque law.</li>
-            <li data-l="fr">Tableau de bord Power BI (DAX, Power Query) et recommandations RH présentées à la direction.</li>
-            <li data-l="en">Power BI dashboard (DAX, Power Query) and HR recommendations presented to management.</li>
+            <li data-l="fr">Analyse des données internes, transactionnelles et RH d'un réseau de <strong>170 agences</strong>&nbsp;: ETP, segmentation, impact de la loi sur les chèques.</li>
+            <li data-l="en">Analysis of internal, transactional and HR data across a network of <strong>170 branches</strong>: FTEs, segmentation, impact of the cheque law.</li>
+            <li data-l="fr">Extraction SQL, préparation des données et contrôles de cohérence multi-sources (Python, Pandas).</li>
+            <li data-l="en">SQL extraction, data preparation and multi-source consistency checks (Python, Pandas).</li>
+            <li data-l="fr">Tableau de bord Power BI (DAX, Power Query) de suivi des KPIs, automatisation du reporting périodique et recommandations RH présentées à la direction.</li>
+            <li data-l="en">Power BI KPI dashboard (DAX, Power Query), automated periodic reporting, and HR recommendations presented to management.</li>
           </ul>
-          <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Python</span><span class="chip">Excel</span></div>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Excel</span></div>
         </div>
       </li>
 
@@ -1234,7 +1243,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
                 <h4><span data-l="fr">Stagiaire en photovoltaïque · SGR</span><span data-l="en">Photovoltaics intern · SGR</span></h4>
                 <ul class="tl-list">
                   <li data-l="fr">Initiation au dimensionnement PV en appui des ingénieurs, et aux démarches de raccordement auprès de la STEG.</li>
-                  <li data-l="en">Introduction to PV sizing alongside the engineers, and to grid-connection procedures with STEG, the national utility.</li>
+                  <li data-l="en">Introduction to PV sizing alongside the engineers, and to grid-connection procedures with STEG.</li>
                   <li data-l="fr">Installations de panneaux sur le terrain, en observation et en appui des équipes.</li>
                   <li data-l="en">On-site panel installations, observing and supporting the field teams.</li>
                 </ul>
@@ -1343,7 +1352,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 
     <dl class="facts reveal">
       <div class="fact"><dt><span data-l="fr">Localisation</span><span data-l="en">Location</span></dt><dd>Tunis, <span data-l="fr">Tunisie</span><span data-l="en">Tunisia</span></dd></div>
-      <div class="fact"><dt><span data-l="fr">Langues</span><span data-l="en">Languages</span></dt><dd><span data-l="fr">Arabe · Français · Anglais</span><span data-l="en">Arabic · French · English</span></dd></div>
+      <div class="fact"><dt><span data-l="fr">Langues</span><span data-l="en">Languages</span></dt><dd><span data-l="fr">Arabe (langue maternelle) · Français (courant) · Anglais (B2)</span><span data-l="en">Arabic (native) · French (fluent) · English (B2)</span></dd></div>
       <div class="fact"><dt><span data-l="fr">Statut</span><span data-l="en">Status</span></dt><dd><span data-l="fr">Ouvert aux opportunités</span><span data-l="en">Open to opportunities</span></dd></div>
     </dl>
   </div>
@@ -1359,7 +1368,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         <span data-l="en">Let's build <span class="serif">your next AI product.</span></span>
       </h2>
       <p class="contact-lead" data-l="fr">Je recherche un poste de Junior AI Engineer&nbsp;: IA générative, RAG, agents IA. Le plus simple pour me joindre&nbsp;: e-mail ou LinkedIn.</p>
-      <p class="contact-lead" data-l="en">I'm looking for a Junior AI Engineer role in generative AI, RAG and AI agents. The fastest way to reach me is email or LinkedIn.</p>
+      <p class="contact-lead" data-l="en">I'm looking for a Junior AI Engineer role in generative AI, RAG and AI agents. The easiest way to reach me is email or LinkedIn.</p>
       <div class="c-links">
         <a class="c-link" href="mailto:sofienkrir11@gmail.com">
           <span class="c-ico"><svg class="i"><use href="#i-mail"/></svg></span>
@@ -1437,8 +1446,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       <span class="tag tag-accent">RAG · NLP · fine-tuning</span>
       <span class="tag tag-warn"><span data-l="fr">Prototype académique · non déployé en production</span><span data-l="en">Academic prototype · not deployed to production</span></span>
     </div>
-    <h2 class="case-title" id="case-pfe-title"><span data-l="fr">Conseiller bancaire augmenté par l'IA</span><span data-l="en">AI-Augmented Banking Customer Advisor</span></h2>
-    <p class="case-sub">Attijari Bank · Digital Center · <span data-l="fr">févr. – juin 2026 · projet en binôme</span><span data-l="en">Feb – Jun 2026 · two-person project</span></p>
+    <h2 class="case-title" id="case-pfe-title"><span data-l="fr">Conseiller clientèle augmenté par l'IA</span><span data-l="en">AI-Augmented Banking Customer Advisor</span></h2>
+    <p class="case-sub">Attijari Bank · Digital Center · 2025 – 2026 · <span data-l="fr">projet en binôme</span><span data-l="en">two-person project</span></p>
     <div class="case-links">
       <a class="btn" href="https://github.com/sofienkrir/Conseiller-Client-le-Augment-par-Intelligence-Artificielle_PFE" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Dépôt GitHub</span><span data-l="en">GitHub repository</span> <svg class="i"><use href="#i-ext"/></svg></a>
       <span class="tag"><span data-l="fr">Démo : exécution locale uniquement</span><span data-l="en">Demo: runs locally only</span></span>
@@ -1465,23 +1474,25 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       </div></div>
 
       <div class="case-sec"><h3>Architecture</h3><div class="cs">
+        <p class="flow-legend" data-l="fr"><em class="own me">Ma part</em> volet Data Science &amp; IA, que j'ai conçu et implémenté · <em class="own tm">Binôme</em> développement applicatif et sécurité</p>
+        <p class="flow-legend" data-l="en"><em class="own me">My part</em> the Data Science &amp; AI work I designed and implemented · <em class="own tm">Teammate</em> application development and security</p>
         <ol class="flow" data-l="fr">
-          <li><div><b>Question client — français, derja ou mélange</b><span>Interface React · réponse diffusée en Server-Sent Events</span></div></li>
-          <li><div><b>Détection du derja</b><span>Marqueurs lexicaux et plage Unicode arabe, à base de règles</span></div></li>
-          <li><div><b>Réécriture de la requête en français</b><span>Le LLM reformule la question derja en requête de recherche courte</span></div></li>
-          <li><div><b>Recherche hybride</b><span>Similarité dense sur ChromaDB (embedding fine-tuné, filtrée par segment) + score par mots-clés, fusion et dédoublonnage</span></div></li>
-          <li><div><b>Construction du contexte</b><span>Jusqu'à 6 passages titrés, faits chiffrés priorisés (montants, taux, frais, conditions)</span></div></li>
-          <li><div><b>Génération</b><span>Llama 3.3 70B via Groq (température 0,1, réponse limitée au contexte) · Gemini Flash en repli</span></div></li>
-          <li class="out"><div><b>Évaluation de chaque réponse</b><span>Auto-score synchrone + LLM-as-judge asynchrone, stockés dans MongoDB et visibles dans un tableau de bord</span></div></li>
+          <li><div><b>Question client — français, derja ou mélange <em class="own tm">Binôme</em></b><span>Interface React · réponse diffusée en Server-Sent Events</span></div></li>
+          <li><div><b>Détection du derja <em class="own me">Ma part</em></b><span>À base de règles&nbsp;: marqueurs lexicaux et plage Unicode arabe</span></div></li>
+          <li><div><b>Réécriture de la requête en français <em class="own me">Ma part</em></b><span>Le LLM reformule la question derja en requête de recherche courte</span></div></li>
+          <li><div><b>Recherche dans ChromaDB <em class="own me">Ma part</em></b><span>Similarité dense avec l'embedding fine-tuné, filtrée par segment, complétée par un score par mots-clés (recherche hybride), puis fusion et dédoublonnage</span></div></li>
+          <li><div><b>Construction du contexte <em class="own me">Ma part</em></b><span>Jusqu'à 6 passages titrés, faits chiffrés priorisés (montants, taux, frais, conditions)</span></div></li>
+          <li><div><b>Génération <em class="own me">Ma part</em></b><span>Gemini Flash pour les questions en français&nbsp;; Llama 3.3 70B via Groq (température 0,1, réponse limitée au contexte) pour le derja, les réponses contextualisées client, et en repli si Gemini échoue</span></div></li>
+          <li class="out"><div><b>Évaluation de chaque réponse <em class="own me">Ma part</em></b><span>Auto-score synchrone + LLM-as-judge asynchrone, stockés dans MongoDB et affichés dans le tableau de bord d'administration</span></div></li>
         </ol>
         <ol class="flow" data-l="en">
-          <li><div><b>Customer question — French, Derja or mixed</b><span>React interface · answer streamed over Server-Sent Events</span></div></li>
-          <li><div><b>Derja detection</b><span>Rule-based, using lexical markers and the Arabic Unicode range</span></div></li>
-          <li><div><b>Query rewriting into French</b><span>The LLM turns the Derja question into a short search query</span></div></li>
-          <li><div><b>Hybrid retrieval</b><span>Dense similarity on ChromaDB (fine-tuned embedding, filtered by segment) + keyword scoring, merged and deduplicated</span></div></li>
-          <li><div><b>Context building</b><span>Up to 6 titled passages, with key facts prioritized (amounts, rates, fees, conditions)</span></div></li>
-          <li><div><b>Generation</b><span>Llama 3.3 70B via Groq (temperature 0.1, context-only answers) · Gemini Flash as fallback</span></div></li>
-          <li class="out"><div><b>Every answer is evaluated</b><span>Synchronous auto-score + asynchronous LLM-as-judge, stored in MongoDB and shown in a dashboard</span></div></li>
+          <li><div><b>Customer question — French, Derja or mixed <em class="own tm">Teammate</em></b><span>React interface · answer streamed over Server-Sent Events</span></div></li>
+          <li><div><b>Derja detection <em class="own me">My part</em></b><span>Rule-based: lexical markers and the Arabic Unicode range</span></div></li>
+          <li><div><b>Query rewriting into French <em class="own me">My part</em></b><span>The LLM turns the Derja question into a short search query</span></div></li>
+          <li><div><b>Retrieval in ChromaDB <em class="own me">My part</em></b><span>Dense similarity with the fine-tuned embedding, filtered by segment, combined with keyword scoring (hybrid retrieval), then merged and deduplicated</span></div></li>
+          <li><div><b>Context building <em class="own me">My part</em></b><span>Up to 6 titled passages, with key facts prioritized (amounts, rates, fees, conditions)</span></div></li>
+          <li><div><b>Generation <em class="own me">My part</em></b><span>Gemini Flash for French questions; Llama 3.3 70B via Groq (temperature 0.1, context-only answers) for Derja, client-specific answers, and as fallback if Gemini fails</span></div></li>
+          <li class="out"><div><b>Every answer is evaluated <em class="own me">My part</em></b><span>Synchronous auto-score + asynchronous LLM-as-judge, stored in MongoDB and shown in the admin dashboard</span></div></li>
         </ol>
       </div></div>
 
@@ -1491,8 +1502,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 
         <h4><span data-l="fr">Fine-tuning d'un modèle d'embedding pour le derja</span><span data-l="en">Fine-tuning an embedding model for Derja</span></h4>
         <ul class="dot">
-          <li data-l="fr"><strong>Corpus</strong>&nbsp;: 847 requêtes bancaires sur 8 catégories métier — 349 en derja, 331 en français, 167 en code-switching — construites à la main, faute de ressource existante.</li>
-          <li data-l="en"><strong>Corpus</strong>: 847 banking queries across 8 business categories — 349 in Derja, 331 in French, 167 code-switched — built by hand, since no resource existed.</li>
+          <li data-l="fr"><strong>Corpus</strong>&nbsp;: 847 requêtes bancaires sur 8 catégories métier — 349 en derja, 331 en français, 167 en code-switching — construites à la main, faute de ressource existante. Une première version de 800 exemples a été portée à 847 après analyse d'erreurs.</li>
+          <li data-l="en"><strong>Corpus</strong>: 847 banking queries across 8 business categories — 349 in Derja, 331 in French, 167 code-switched — built by hand, since no resource existed. A first version of 800 examples was extended to 847 after error analysis.</li>
           <li data-l="fr"><strong>Entraînement</strong>&nbsp;: apprentissage contrastif sur <em>paraphrase-multilingual-MiniLM-L12-v2</em> avec <em>MultipleNegativesRankingLoss</em>, 8&nbsp;000 paires priorisant les appariements inter-langues, split stratifié 70/15/15, 4 époques (lr 2e-5, batch 32, seed fixé). Entraîné sur Kaggle (GPU Tesla T4).</li>
           <li data-l="en"><strong>Training</strong>: contrastive learning on <em>paraphrase-multilingual-MiniLM-L12-v2</em> with <em>MultipleNegativesRankingLoss</em>, 8,000 pairs prioritizing cross-language matches, stratified 70/15/15 split, 4 epochs (lr 2e-5, batch 32, fixed seed). Trained on Kaggle (Tesla T4 GPU).</li>
           <li data-l="fr"><strong>Choix du modèle</strong>&nbsp;: MiniLM (118 M paramètres, 384 dimensions) retenu face à mpnet, LaBSE et XLM-RoBERTa pour permettre une inférence CPU, sans GPU.</li>
@@ -1500,16 +1511,16 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         </ul>
 
         <h4><span data-l="fr">Pipeline RAG multi-sources</span><span data-l="en">Multi-source RAG pipeline</span></h4>
-        <p data-l="fr">Conception et implémentation de la chaîne de récupération&nbsp;: détection du derja, réécriture vers le français, recherche hybride, indexation dans ChromaDB d'environ 100 fiches produits et de documents PDF, génération Llama 3.3 70B (Groq) avec repli automatique sur Gemini Flash.</p>
-        <p data-l="en">Design and implementation of the retrieval chain: Derja detection, rewriting into French, hybrid retrieval, ChromaDB indexing of about 100 product sheets plus PDF documents, and Llama 3.3 70B generation (Groq) with automatic fallback to Gemini Flash.</p>
+        <p data-l="fr">Conception et implémentation de la chaîne de récupération&nbsp;: détection du derja, réécriture vers le français, recherche hybride, indexation dans ChromaDB d'environ 90 fiches produits et de documents PDF, génération par Gemini Flash ou Llama 3.3 70B (Groq), avec repli automatique sur Groq si Gemini échoue.</p>
+        <p data-l="en">Design and implementation of the retrieval chain: Derja detection, rewriting into French, hybrid retrieval, ChromaDB indexing of about 90 product sheets plus PDF documents, and generation with Gemini Flash or Llama 3.3 70B (Groq), with automatic fallback to Groq if Gemini fails.</p>
 
         <h4><span data-l="fr">Évaluation de la qualité</span><span data-l="en">Quality evaluation</span></h4>
-        <p data-l="fr"><strong>Auto-score synchrone</strong> (moins de 50&nbsp;ms) combinant quatre métriques pondérées&nbsp;: ancrage dans les sources, citations, couverture et cohérence de longueur. <strong>LLM-as-judge asynchrone</strong> notant véracité, pertinence, clarté et conformité, avec détection d'hallucination.</p>
-        <p data-l="en">A <strong>synchronous auto-score</strong> (under 50 ms) combining four weighted metrics: grounding, citations, coverage and length consistency. An <strong>asynchronous LLM-as-judge</strong> scoring accuracy, relevance, clarity and compliance, with hallucination flags.</p>
+        <p data-l="fr"><strong>Auto-score synchrone</strong> (moins de 50&nbsp;ms) combinant quatre métriques pondérées&nbsp;: ancrage dans les sources, citations, couverture et cohérence de longueur. <strong>LLM-as-judge asynchrone</strong> notant véracité, pertinence, clarté et conformité linguistique (pondérées 40 / 30 / 15 / 15), avec détection d'hallucination.</p>
+        <p data-l="en">A <strong>synchronous auto-score</strong> (under 50 ms) combining four weighted metrics: grounding, citations, coverage and length consistency. An <strong>asynchronous LLM-as-judge</strong> scoring accuracy, relevance, clarity and language consistency (weighted 40 / 30 / 15 / 15), with hallucination flags.</p>
 
         <h4><span data-l="fr">Préparation des données</span><span data-l="en">Data preparation</span></h4>
-        <p data-l="fr">Collecte par scraping d'environ 100 fiches produits publiques sur 8 catégories, nettoyage et structuration, puis génération de <strong>30 profils clients synthétiques</strong> cohérents avec les règles métier. Aucune donnée client réelle n'a été utilisée.</p>
-        <p data-l="en">Scraping of about 100 public product pages across 8 categories, cleaning and structuring, then generation of <strong>30 synthetic customer profiles</strong> consistent with business rules. No real customer data was used.</p>
+        <p data-l="fr">Collecte par scraping d'environ 90 fiches produits publiques (six familles de produits pour les particuliers, plus l'offre professionnelle), nettoyage et structuration, puis génération de <strong>30 profils clients synthétiques</strong> cohérents avec les règles métier. Aucune donnée client réelle n'a été utilisée.</p>
+        <p data-l="en">Scraping of about 90 public product pages (six retail product families, plus the business offering), cleaning and structuring, then generation of <strong>30 synthetic customer profiles</strong> consistent with business rules. No real customer data was used.</p>
       </div></div>
 
       <div class="case-sec"><h3><span data-l="fr">Technologies</span><span data-l="en">Technologies</span></h3><div class="cs">
@@ -1523,7 +1534,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       <div class="case-sec"><h3><span data-l="fr">Résultats</span><span data-l="en">Results</span></h3><div class="cs">
         <div class="tbl-wrap">
           <table class="tbl">
-            <caption><span data-l="fr">Fine-tuning — jeu de test jamais vu à l'entraînement</span><span data-l="en">Fine-tuning — held-out test set</span></caption>
+            <caption><span data-l="fr">Fine-tuning — jeu de test jamais vu à l'entraînement. Similarité&nbsp;: RAPPORT_TECHNIQUE.md (dépôt public)&nbsp;; autres lignes&nbsp;: rapport de PFE.</span><span data-l="en">Fine-tuning — held-out test set. Similarity: RAPPORT_TECHNIQUE.md (public repo); other rows: final-year project report.</span></caption>
             <thead><tr><th scope="col"><span data-l="fr">Métrique</span><span data-l="en">Metric</span></th><th scope="col" class="num"><span data-l="fr">Avant</span><span data-l="en">Before</span></th><th scope="col" class="num"><span data-l="fr">Après</span><span data-l="en">After</span></th></tr></thead>
             <tbody>
               <tr><td><span data-l="fr">Précision de classification (k-NN)</span><span data-l="en">Classification accuracy (k-NN)</span></td><td class="num">77,3 %</td><td class="num good">96,9 %</td></tr>
@@ -1535,7 +1546,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         </div>
         <div class="tbl-wrap">
           <table class="tbl">
-            <caption><span data-l="fr">Récupération — jeu de référence, 46 questions exploitables</span><span data-l="en">Retrieval — gold set, 46 usable questions</span></caption>
+            <caption><span data-l="fr">Récupération — jeu de référence, 46 questions exploitables (README du dépôt)</span><span data-l="en">Retrieval — gold set, 46 usable questions (repository README)</span></caption>
             <thead><tr><th scope="col">k</th><th scope="col" class="num">Recall@k</th><th scope="col" class="num">Precision@k</th></tr></thead>
             <tbody>
               <tr><td>1</td><td class="num">12,8 %</td><td class="num">32,6 %</td></tr>
@@ -1552,9 +1563,9 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       <div class="case-sec"><h3><span data-l="fr">Captures</span><span data-l="en">Screenshots</span></h3><div class="cs">
         <div class="gallery">
           <figure>
-            <img src="assets/projects/pfe-chat.webp" width="1400" height="645" loading="lazy" decoding="async" data-alt-fr="Interface client du chatbot : réponse sourcée à « Je veux construire une maison »" data-alt-en="Customer chat interface: sourced answer to “I want to build a house”" alt="Interface client du chatbot : réponse sourcée à « Je veux construire une maison »">
-            <figcaption data-l="fr">Interface client&nbsp;: la question est posée, la réponse ne s'appuie que sur les fiches produits.</figcaption>
-            <figcaption data-l="en">Customer interface: the answer relies only on the product sheets.</figcaption>
+            <img src="assets/projects/pfe-chat.webp" width="1400" height="645" loading="lazy" decoding="async" data-alt-fr="Interface client du chatbot : réponse à « Je veux construire une maison »" data-alt-en="Customer chat interface: the answer to “I want to build a house”" alt="Interface client du chatbot : réponse à « Je veux construire une maison »">
+            <figcaption data-l="fr">Interface client&nbsp;: réponse à «&nbsp;Je veux construire une maison&nbsp;». Plateforme réalisée en binôme.</figcaption>
+            <figcaption data-l="en">Customer interface: the answer to “I want to build a house”. Platform built by the two-person team.</figcaption>
           </figure>
           <div class="gallery-2">
             <figure>
@@ -1579,8 +1590,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
           <li data-l="en">The retrieval gold set is <strong>pre-annotated by an LLM</strong> without manual verification, and built by pooling over the top 10: the figures are indicative, not a validated benchmark.</li>
           <li data-l="fr">L'auto-score est une heuristique pondérée&nbsp;; le système comprend le derja mais <strong>répond uniquement en français</strong>.</li>
           <li data-l="en">The auto-score is a weighted heuristic; the system understands Derja but <strong>answers in French only</strong>.</li>
-          <li data-l="fr">Les poids du modèle fine-tuné et le script d'entraînement ne sont pas inclus dans le dépôt public.</li>
-          <li data-l="en">The fine-tuned model weights and the training script are not included in the public repository.</li>
+          <li data-l="fr">Les poids du modèle fine-tuné et le script d'entraînement ne sont pas inclus dans le dépôt public&nbsp;: la précision k-NN et le score de silhouette proviennent du rapport de PFE.</li>
+          <li data-l="en">The fine-tuned model weights and the training script are not in the public repository: the k-NN accuracy and silhouette score come from the final-year project report.</li>
         </ul>
       </div></div>
     </div>
@@ -1596,7 +1607,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   <div class="case-body">
     <div class="f-badges"><span class="tag tag-accent">LangGraph · agentic workflow</span><span class="tag">MIT</span></div>
     <h2 class="case-title" id="case-agent-title">LangGraph AI Research Agent</h2>
-    <p class="case-sub"><span data-l="fr">Projet personnel · 2026 · réalisé seul</span><span data-l="en">Personal project · 2026 · built solo</span></p>
+    <p class="case-sub"><span data-l="fr">Projet personnel open source · 2026 · réalisé seul</span><span data-l="en">Personal open-source project · 2026 · built solo</span></p>
     <div class="case-links">
       <a class="btn" href="https://github.com/sofienkrir/langgraph-ai-agent" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Dépôt GitHub</span><span data-l="en">GitHub repository</span> <svg class="i"><use href="#i-ext"/></svg></a>
       <a class="btn" href="https://github.com/sofienkrir/langgraph-ai-agent/tree/main/evaluation/results" target="_blank" rel="noopener"><span data-l="fr">Résultats d'évaluation</span><span data-l="en">Evaluation results</span> <svg class="i"><use href="#i-ext"/></svg></a>
@@ -1639,8 +1650,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
           <li data-l="en"><strong>Bounded loop</strong>: rounds are capped, so an unanswerable sub-question ships as a declared limitation rather than looping forever.</li>
           <li data-l="fr"><strong>Abstraction fournisseur</strong>&nbsp;: les nœuds demandent un rôle (planner, synthesizer), pas un modèle&nbsp;; passer de Groq à Anthropic tient en une variable d'environnement.</li>
           <li data-l="en"><strong>Provider seam</strong>: nodes request a role (planner, synthesizer), not a model; switching from Groq to Anthropic is one environment variable.</li>
-          <li data-l="fr"><strong>Tests</strong>&nbsp;: 61 tests unitaires couvrent toutes les décisions non-LLM du workflow, exécutables sans clé API.</li>
-          <li data-l="en"><strong>Tests</strong>: 61 unit tests cover every non-LLM decision in the workflow and run without an API key.</li>
+          <li data-l="fr"><strong>Tests</strong>&nbsp;: 61 tests unitaires couvrent toutes les décisions non-LLM du workflow, exécutables sans clé API — tous au vert.</li>
+          <li data-l="en"><strong>Tests</strong>: 61 unit tests cover every non-LLM decision in the workflow and run without an API key — all passing.</li>
         </ul>
       </div></div>
 
@@ -1711,11 +1722,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   <div class="case-body">
     <div class="f-badges"><span class="tag tag-ok"><svg class="i"><use href="#i-check"/></svg> <span data-l="fr">Livré · en production chez le client</span><span data-l="en">Delivered · in production at the client</span></span><span class="tag">Freelance</span></div>
     <h2 class="case-title" id="case-vivance-title">Vivance Gestion</h2>
-    <p class="case-sub"><span data-l="fr">Mission freelance · sept. – oct. 2026 · réalisé seul</span><span data-l="en">Freelance project · Sep – Oct 2026 · built solo</span></p>
+    <p class="case-sub"><span data-l="fr">Mission freelance · 2026 · réalisé seul</span><span data-l="en">Freelance project · 2026 · built solo</span></p>
     <div class="case-grid">
       <div class="case-sec"><h3><span data-l="fr">Contexte</span><span data-l="en">Context</span></h3><div class="cs">
-        <p data-l="fr">Un commerce du secteur de la parfumerie avait besoin d'un outil unique pour gérer ses ventes, son stock et sa clientèle.</p>
-        <p data-l="en">A perfume retailer needed a single tool to run its sales, stock and customer base.</p>
+        <p data-l="fr">Logiciel de gestion commerciale pour un client du secteur de la parfumerie.</p>
+        <p data-l="en">Retail management software for a client in the perfume sector.</p>
       </div></div>
       <div class="case-sec"><h3>Solution</h3><div class="cs">
         <ul class="dot">
@@ -1755,24 +1766,26 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   <div class="case-body">
     <div class="f-badges"><span class="tag"><span data-l="fr">Stage Data Analyst · été 2025</span><span data-l="en">Data Analyst internship · summer 2025</span></span></div>
     <h2 class="case-title" id="case-agences-title"><span data-l="fr">Pilotage du réseau d'agences</span><span data-l="en">Branch network analytics</span></h2>
-    <p class="case-sub">Attijari Bank · <span data-l="fr">Département Finance, siège, Tunis</span><span data-l="en">Finance Department, headquarters, Tunis</span></p>
+    <p class="case-sub">Attijari Bank · <span data-l="fr">Département Finance, siège, Tunis · été 2025</span><span data-l="en">Finance Department, headquarters, Tunis · summer 2025</span></p>
     <div class="case-grid">
       <div class="case-sec"><h3><span data-l="fr">Objectif</span><span data-l="en">Objective</span></h3><div class="cs">
-        <p data-l="fr">Éclairer la direction sur l'activité et les effectifs d'un réseau de 170 agences.</p>
-        <p data-l="en">Give management a clear view of activity and staffing across a 170-branch network.</p>
+        <p data-l="fr">Analyser et valoriser les données internes, transactionnelles et RH d'un réseau de 170 agences.</p>
+        <p data-l="en">Analyze and make use of internal, transactional and HR data across a network of 170 branches.</p>
       </div></div>
       <div class="case-sec"><h3><span data-l="fr">Réalisation</span><span data-l="en">What I did</span></h3><div class="cs">
         <ul class="dot">
           <li data-l="fr">Analyse de l'activité des 170 agences&nbsp;: ETP, segmentation, impact de la loi sur les chèques.</li>
-          <li data-l="en">Analysis of the 170 branches: FTEs, segmentation, impact of the new cheque law.</li>
-          <li data-l="fr">Tableau de bord Power BI (DAX, Power Query).</li>
-          <li data-l="en">Power BI dashboard (DAX, Power Query).</li>
+          <li data-l="en">Analysis of the 170 branches: FTEs, segmentation, impact of the cheque law.</li>
+          <li data-l="fr">Extraction SQL, préparation des données, contrôles de cohérence multi-sources et calcul d'indicateurs (Python, Pandas).</li>
+          <li data-l="en">SQL extraction, data preparation, multi-source consistency checks and KPI calculation (Python, Pandas).</li>
+          <li data-l="fr">Tableau de bord Power BI (DAX, Power Query) de suivi des KPIs et automatisation du reporting périodique.</li>
+          <li data-l="en">Power BI KPI dashboard (DAX, Power Query) and automated periodic reporting.</li>
           <li data-l="fr">Recommandations RH présentées à la direction.</li>
           <li data-l="en">HR recommendations presented to management.</li>
         </ul>
       </div></div>
       <div class="case-sec"><h3><span data-l="fr">Technologies</span><span data-l="en">Technologies</span></h3><div class="cs">
-        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Excel</span></div>
       </div></div>
       <div class="case-sec"><h3><span data-l="fr">Limites</span><span data-l="en">Limitations</span></h3><div class="cs">
         <p data-l="fr">Données internes à la banque&nbsp;: ni tableau de bord ni chiffres détaillés ne sont publiés.</p>
@@ -1785,11 +1798,11 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 <!-- Oracle AI -->
 <dialog class="case" id="case-oracle" aria-labelledby="case-oracle-title">
   <div class="case-head">
-    <span class="mono"><span data-l="fr">Projet · En cours de développement</span><span data-l="en">Project · In active development</span></span>
+    <span class="mono"><span data-l="fr">Projet en cours</span><span data-l="en">Ongoing project</span></span>
     <button class="case-close" type="button" data-close data-aria-fr="Fermer" data-aria-en="Close" aria-label="Fermer"><svg class="i"><use href="#i-close"/></svg></button>
   </div>
   <div class="case-body">
-    <div class="f-badges"><span class="tag tag-info"><span data-l="fr">Étapes 1–2 sur 8 livrées · v0.2</span><span data-l="en">Stages 1–2 of 8 shipped · v0.2</span></span><span class="tag"><span data-l="fr">Projet personnel</span><span data-l="en">Personal project</span></span></div>
+    <div class="f-badges"><span class="tag tag-info"><span data-l="fr">Projet en cours de développement</span><span data-l="en">Ongoing project</span></span><span class="tag"><span data-l="fr">Étapes 1–2 sur 8 livrées · v0.2.1</span><span data-l="en">Stages 1–2 of 8 shipped · v0.2.1</span></span></div>
     <h2 class="case-title" id="case-oracle-title">ORACLE AI</h2>
     <p class="case-sub"><span data-l="fr">Plateforme d'intelligence décisionnelle explicable</span><span data-l="en">Explainable decision-intelligence platform</span></p>
     <div class="case-links">
@@ -1807,7 +1820,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
           <li data-l="fr">Import CSV/XLSX sécurisé (multi-feuilles), profilage qualité, rôles de colonnes, export et historique.</li>
           <li data-l="en">Secure CSV/XLSX import (multi-sheet), data-quality profiling, column roles, export and history.</li>
           <li data-l="fr">Traitement 100&nbsp;% local, jeux de démonstration 100&nbsp;% synthétiques&nbsp;; les modules à venir affichent «&nbsp;non encore implémenté&nbsp;» au lieu de résultats simulés.</li>
-          <li data-l="en">Fully local processing, fully synthetic demo datasets; upcoming modules show “not yet implemented” rather than simulated results.</li>
+          <li data-l="en">100% local processing, 100% synthetic demo datasets; upcoming modules show “not yet implemented” rather than simulated results.</li>
         </ul>
       </div></div>
       <div class="case-sec"><h3><span data-l="fr">À venir</span><span data-l="en">Next</span></h3><div class="cs">
@@ -1877,7 +1890,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
     }
   };
   /* Numbers are written in French format in the markup; English uses a decimal point. */
-  var NUM_SEL = '.bar b, .after strong, .proof-stats dd, .hl-num, .f-metric b, .tbl .num, .acc-body p, .cs p';
+  var NUM_SEL = '.bar b, .proof-stats dd, .hl-num, .f-metric b, .tbl .num, .acc-body p, .cs p';
   var numStore = new WeakMap();
   function formatNumbers(lang) {
     document.querySelectorAll(NUM_SEL).forEach(function (el) {
@@ -1953,6 +1966,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+    // Hero and highlights are not in the menu: clear the marker while they are in view
+    ['home', 'about'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
   /* ---------- Reveal on scroll ---------- */
