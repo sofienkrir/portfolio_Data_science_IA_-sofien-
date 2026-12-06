@@ -752,7 +752,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
         <span class="sr-only">Sofien Krir — </span>
         Junior AI Engineer
         <span class="l2 serif" data-l="fr">IA générative, LLMs &amp; agents&nbsp;IA.</span>
-        <span class="l2 serif" data-l="en">Generative AI, LLMs &amp; AI agents.</span>
+        <span class="l2 serif" data-l="en">Generative AI, LLMs &amp; AI&nbsp;agents.</span>
       </h1>
 
       <p class="hero-sub rv" data-l="fr">
@@ -770,7 +770,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       </div>
 
       <div class="hero-loc rv">
-        <span><svg class="i"><use href="#i-pin"/></svg> Tunis, <span data-l="fr">Tunisie</span><span data-l="en">Tunisia</span></span>
+        <span><svg class="i"><use href="#i-pin"/></svg><span data-l="fr">Tunis, Tunisie</span><span data-l="en">Tunis, Tunisia</span></span>
         <span><svg class="i"><use href="#i-globe"/></svg> <span data-l="fr">Arabe · Français · Anglais</span><span data-l="en">Arabic · French · English</span></span>
       </div>
     </div>
@@ -1876,9 +1876,27 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       navAria: "Main navigation", footAria: "Professional links", brandAria: "Sofien Krir — home"
     }
   };
+  /* Numbers are written in French format in the markup; English uses a decimal point. */
+  var NUM_SEL = '.bar b, .after strong, .proof-stats dd, .hl-num, .f-metric b, .tbl .num, .acc-body p, .cs p';
+  var numStore = new WeakMap();
+  function formatNumbers(lang) {
+    document.querySelectorAll(NUM_SEL).forEach(function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = w.nextNode())) {
+        if (n.parentElement && n.parentElement.closest('[data-l="fr"]')) continue;
+        if (!numStore.has(n)) numStore.set(n, n.nodeValue);
+        var fr = numStore.get(n);
+        n.nodeValue = lang === 'en'
+          ? fr.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s%/g, '$1%')
+          : fr;
+      }
+    });
+  }
   function applyLang(lang) {
     if (lang !== 'fr' && lang !== 'en') lang = 'fr';
     doc.lang = lang;
+    formatNumbers(lang);
     var m = META[lang];
     document.title = m.title;
     var d = document.querySelector('meta[name="description"]'); if (d) d.setAttribute('content', m.desc);
