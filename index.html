@@ -616,6 +616,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
 .gallery img { border-radius: 10px; border: 1px solid var(--line-2); width: 100%; }
 .gallery figcaption { font-size: .8rem; color: var(--text-3); line-height: 1.5; }
 .gallery-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.case-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--line-2); background: #000; object-fit: contain; }
+.case-note { margin-top: 10px; font-size: .8rem; color: var(--text-3); line-height: 1.5; }
 
 /* =========================================================
    Motion
@@ -876,15 +878,61 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
       <div>
         <p class="s-kicker">01 · <span data-l="fr">Projets IA phares</span><span data-l="en">Featured AI work</span></p>
         <h2 class="s-title" id="ai-title">
-          <span data-l="fr">Deux systèmes LLM, <span class="serif">évalués de bout en bout.</span></span>
-          <span data-l="en">Two LLM systems, <span class="serif">evaluated end to end.</span></span>
+          <span data-l="fr">Trois systèmes LLM, <span class="serif">évalués de bout en bout.</span></span>
+          <span data-l="en">Three LLM systems, <span class="serif">evaluated end to end.</span></span>
         </h2>
       </div>
-      <p class="s-lead" data-l="fr">Un RAG bancaire multilingue construit en entreprise, et un agent de recherche open source. Chaque projet expose son architecture, ses métriques et ses limites.</p>
-      <p class="s-lead" data-l="en">A multilingual banking RAG built during an internship, and an open-source research agent. Each one documents its architecture, its metrics and its limitations.</p>
+      <p class="s-lead" data-l="fr">Un agent à citations vérifiées, un RAG bancaire multilingue construit en entreprise, et un agent de recherche open source. Chaque projet expose son architecture, ses métriques et ses limites.</p>
+      <p class="s-lead" data-l="en">An agent with verified citations, a multilingual banking RAG built during an internship, and an open-source research agent. Each one documents its architecture, its metrics and its limitations.</p>
     </div>
 
     <div class="features">
+      <!-- Flagship 0 — AgentOps -->
+      <article class="feature flip reveal" id="agentops" aria-labelledby="agentops-title">
+        <div class="f-body">
+          <div class="f-badges">
+            <span class="tag tag-accent"><span data-l="fr">Agent IA · open source</span><span data-l="en">AI agent · open source</span></span>
+            <span class="tag">AGPL-3.0</span>
+          </div>
+          <h3 class="f-title" id="agentops-title">
+            <span data-l="fr">AgentOps — Agent IA de recherche à citations vérifiées</span>
+            <span data-l="en">AgentOps — AI Research Agent with Verified Citations</span>
+          </h3>
+          <p class="f-org"><span data-l="fr">Projet personnel open source · 2026</span><span data-l="en">Personal open-source project · 2026</span></p>
+          <p class="f-desc" data-l="fr">Un agent LangGraph qui analyse des rapports PDF et rédige un rapport où chaque affirmation renvoie à sa source. <strong>Le modèle propose les chiffres, le code les vérifie.</strong></p>
+          <p class="f-desc" data-l="en">A LangGraph agent that analyses PDF reports and writes a report where every claim points to its source. <strong>The model proposes the figures; the code verifies them.</strong></p>
+          <ul class="f-points">
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Workflow LangGraph en 8 étapes</strong>, RAG hybride (vecteur + BM25), citations à la page près.</span><span data-l="en"><strong>8-step LangGraph workflow</strong>, hybrid RAG (vector + BM25), page-level citations.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Vérification par le code</strong>&nbsp;: citation, nombre, unité, période et métrique contrôlés&nbsp;; les affirmations non soutenues sont rejetées, pas publiées.</span><span data-l="en"><strong>Verification by code</strong>: quote, number, unit, period and metric are checked; unsupported claims are rejected, not reported.</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span data-l="fr"><strong>Testé sur des rapports publics réels</strong> (Maersk, Amadeus)&nbsp;: aucun chiffre attribué à une mauvaise période sur 3 exécutions. 150 tests automatisés.</span><span data-l="en"><strong>Tested on real public reports</strong> (Maersk, Amadeus): no figure given a wrong period in 3 runs. 150 automated tests.</span></li>
+          </ul>
+        </div>
+        <figure class="f-media">
+            <div class="frame">
+              <img src="assets/projects/agentops/agentops-demo-poster.jpg" width="1600" height="1200" loading="lazy" decoding="async"
+                   data-alt-fr="AgentOps : rapport généré avec ses indicateurs de vérification et une citation vers la page source"
+                   data-alt-en="AgentOps: generated report with its verification indicators and a citation to the source page"
+                   alt="AgentOps : rapport généré avec ses indicateurs de vérification et une citation vers la page source">
+            </div>
+            <figcaption data-l="fr">Visuel du projet, avec une capture réelle de l'application (React + FastAPI) sur le rapport intermédiaire Q3 2025 de Maersk.</figcaption>
+            <figcaption data-l="en">Project cover, with a real screenshot of the app (React + FastAPI) on Maersk's Q3 2025 interim report.</figcaption>
+        </figure>
+        <div class="f-foot">
+          <div class="f-metrics">
+            <div class="f-metric"><b>0,839</b><span data-l="fr">F1 · affirmations non soutenues</span><span data-l="en">F1 · unsupported claims</span></div>
+            <div class="f-metric"><b>0,222</b><span data-l="fr">F1 en vérifiant seulement la citation</span><span data-l="en">F1 checking the citation only</span></div>
+            <div class="f-metric"><b>0</b><span data-l="fr">mauvaise période · 3 exécutions</span><span data-l="en">wrong period · 3 runs</span></div>
+            <div class="f-metric"><b>150</b><span data-l="fr">tests automatisés</span><span data-l="en">automated tests</span></div>
+          </div>
+          <p class="f-scope" data-l="fr">F1&nbsp;: 40 affirmations étiquetées, sur 4 petits documents fictifs (dépôt public). Périodes&nbsp;: 10 chiffres vérifiés à la main dans 2 rapports réels, un petit échantillon.</p>
+          <p class="f-scope" data-l="en">F1: 40 labelled claims on 4 small fictional documents (public repo). Periods: 10 figures checked by hand in 2 real reports, a small sample.</p>
+          <div class="f-actions">
+            <button class="btn btn-primary" type="button" data-open="agentops"><span data-l="fr">Vidéo démo et étude de cas</span><span data-l="en">Demo video &amp; case study</span> <svg class="i"><use href="#i-arrow"/></svg></button>
+            <a class="btn" href="https://github.com/sofienkrir/agentops" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+      </article>
+
       <!-- Flagship 1 — PFE -->
       <article class="feature reveal" id="pfe" aria-labelledby="pfe-title">
         <div class="f-body">
@@ -1599,6 +1647,82 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
   </div>
 </dialog>
 
+<!-- AgentOps -->
+<dialog class="case" id="case-agentops" aria-labelledby="case-agentops-title">
+  <div class="case-head">
+    <span class="mono"><span data-l="fr">Étude de cas · Agent IA open source</span><span data-l="en">Case study · Open-source AI agent</span></span>
+    <button class="case-close" type="button" data-close data-aria-fr="Fermer" data-aria-en="Close" aria-label="Fermer"><svg class="i"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="case-body">
+    <div class="f-badges"><span class="tag tag-accent">LangGraph · <span data-l="fr">RAG hybride</span><span data-l="en">hybrid RAG</span></span><span class="tag">AGPL-3.0</span></div>
+    <h2 class="case-title" id="case-agentops-title"><span data-l="fr">AgentOps — Agent IA de recherche à citations vérifiées</span><span data-l="en">AgentOps — AI Research Agent with Verified Citations</span></h2>
+    <p class="case-sub"><span data-l="fr">Projet personnel open source · 2026</span><span data-l="en">Personal open-source project · 2026</span></p>
+    <div class="case-links">
+      <a class="btn" href="https://github.com/sofienkrir/agentops" target="_blank" rel="noopener"><svg class="i fill"><use href="#i-github"/></svg> <span data-l="fr">Code source</span><span data-l="en">Source code</span> <svg class="i"><use href="#i-ext"/></svg></a>
+      <a class="btn" href="https://github.com/sofienkrir/agentops/tree/main/data/evaluation" target="_blank" rel="noopener"><span data-l="fr">Détails de l'évaluation</span><span data-l="en">Evaluation details</span> <svg class="i"><use href="#i-ext"/></svg></a>
+      <span class="tag"><span data-l="fr">Démo : exécution locale (React + FastAPI)</span><span data-l="en">Demo: runs locally (React + FastAPI)</span></span>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-sec"><h3><span data-l="fr">Vidéo démo</span><span data-l="en">Demo video</span></h3><div class="cs">
+        <video class="case-video" controls preload="none" playsinline width="1920" height="1080"
+               poster="assets/projects/agentops/agentops-demo-poster.jpg"
+               data-aria-fr="Vidéo de démonstration d'AgentOps" data-aria-en="AgentOps demo video" aria-label="Vidéo de démonstration d'AgentOps">
+          <source src="assets/projects/agentops/agentops-demo-web.mp4" type="video/mp4">
+        </video>
+        <p class="case-note" data-l="fr">2 min 20 · des documents au rapport vérifié.</p>
+        <p class="case-note" data-l="en">2 min 20 s · from documents to a verified report.</p>
+      </div></div>
+
+      <div class="case-sec"><h3><span data-l="fr">Objectif</span><span data-l="en">Objective</span></h3><div class="cs">
+        <p data-l="fr">Un agent LangGraph qui analyse des rapports PDF et rédige un rapport où chaque affirmation renvoie à sa source. <strong>Le modèle propose les chiffres, le code les vérifie.</strong></p>
+        <p data-l="en">A LangGraph agent that analyses PDF reports and writes a report where every claim points to its source. <strong>The model proposes the figures; the code verifies them.</strong></p>
+      </div></div>
+
+      <div class="case-sec"><h3><span data-l="fr">Points clés</span><span data-l="en">Key points</span></h3><div class="cs">
+        <ul class="dot">
+          <li data-l="fr"><strong>Workflow LangGraph en 8 étapes</strong>, RAG hybride (vecteur + BM25), citations à la page près.</li>
+          <li data-l="en"><strong>8-step LangGraph workflow</strong>, hybrid RAG (vector + BM25), page-level citations.</li>
+          <li data-l="fr"><strong>Vérification par le code</strong>&nbsp;: citation, nombre, unité, période et métrique contrôlés&nbsp;; les affirmations non soutenues sont rejetées, pas publiées.</li>
+          <li data-l="en"><strong>Verification by code</strong>: quote, number, unit, period and metric are checked; unsupported claims are rejected, not reported.</li>
+          <li data-l="fr"><strong>Testé sur des rapports publics réels</strong> (Maersk, Amadeus)&nbsp;: aucun chiffre attribué à une mauvaise période sur 3 exécutions. 150 tests automatisés.</li>
+          <li data-l="en"><strong>Tested on real public reports</strong> (Maersk, Amadeus): no figure given a wrong period in 3 runs. 150 automated tests.</li>
+        </ul>
+      </div></div>
+
+      <div class="case-sec"><h3><span data-l="fr">Technologies</span><span data-l="en">Technologies</span></h3><div class="cs">
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">PyMuPDF</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Groq</span></div>
+      </div></div>
+
+      <div class="case-sec"><h3><span data-l="fr">Résultats</span><span data-l="en">Results</span></h3><div class="cs">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption><span data-l="fr">Mesures versionnées dans le dépôt public</span><span data-l="en">Measurements versioned in the public repo</span></caption>
+            <thead><tr><th scope="col"><span data-l="fr">Métrique</span><span data-l="en">Metric</span></th><th scope="col" class="num"><span data-l="fr">Valeur</span><span data-l="en">Value</span></th></tr></thead>
+            <tbody>
+              <tr><td><span data-l="fr">F1 · détection des affirmations non soutenues (40 affirmations étiquetées)</span><span data-l="en">F1 · detecting unsupported claims (40 labelled claims)</span></td><td class="num good">0,839</td></tr>
+              <tr><td><span data-l="fr">Même jeu, en vérifiant seulement la citation</span><span data-l="en">Same set, checking the citation only</span></td><td class="num">0,222</td></tr>
+              <tr><td><span data-l="fr">Chiffres attribués à une mauvaise période · rapports réels, 3 exécutions</span><span data-l="en">Figures given a wrong period · real reports, 3 runs</span></td><td class="num good">0</td></tr>
+              <tr><td><span data-l="fr">Tests automatisés</span><span data-l="en">Automated tests</span></td><td class="num">150</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div></div>
+
+      <div class="case-sec"><h3><span data-l="fr">Limites</span><span data-l="en">Limitations</span></h3><div class="cs">
+        <ul class="dot">
+          <li data-l="fr">Le F1 est mesuré sur <strong>4 petits documents fictifs</strong>&nbsp;; le test sur rapports réels porte sur 10 chiffres vérifiés à la main dans 2 rapports, un petit échantillon.</li>
+          <li data-l="en">The F1 is measured on <strong>4 small fictional documents</strong>; the real-report test covers 10 figures checked by hand in 2 reports, a small sample.</li>
+          <li data-l="fr">Pas d'OCR&nbsp;; les tableaux sont lus comme du texte aplati, pas comme des tableaux.</li>
+          <li data-l="en">No OCR; tables are read as flattened text, not as tables.</li>
+          <li data-l="fr">Prototype pour un seul utilisateur en local&nbsp;: pas d'authentification ni de démo hébergée.</li>
+          <li data-l="en">Single-user local prototype: no authentication and no hosted demo.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</dialog>
+
 <!-- LangGraph agent -->
 <dialog class="case" id="case-agent" aria-labelledby="case-agent-title">
   <div class="case-head">
@@ -2016,6 +2140,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; min-width
     dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () {
+      dlg.querySelectorAll('video').forEach(function (v) { v.pause(); });
       document.body.style.overflow = '';
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
